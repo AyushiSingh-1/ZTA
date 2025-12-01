@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-animation">
+
+    <!-- Header -->
+    <header class="bg-white/30 backdrop-blur-lg shadow-md fixed top-0 left-0 right-0 z-10">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-slate-800">Welcome, User!</h1>
+            <div>
+                <a href="#" class="text-slate-700 hover:text-violet-600 mx-2">Support</a>
+                <a href="login.html" class="text-slate-700 hover:text-violet-600 mx-2">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-24 font-sans">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Profile Management -->
+            <div class="dashboard-card">
+                <h2 class="card-header">Profile Management</h2>
+                <form id="profile-form" class="space-y-4">
+                    <div>
+                        <label for="profile-username" class="form-label">Username</label>
+                        <input type="text" id="profile-username" value="standard_user" class="form-input" readonly>
+                    </div>
+                    <div>
+                        <label for="profile-email" class="form-label">Email</label>
+                        <input type="email" id="profile-email" value="user@example.com" class="form-input">
+                    </div>
+                    <button type="submit" class="action-btn bg-violet-500 hover:bg-violet-600 w-full">Update Profile</button>
+                </form>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="dashboard-card">
+                <h2 class="card-header">Security Settings</h2>
+                <div class="space-y-4">
+                    <div class="security-control-item">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-semibold text-slate-700">Enable MFA</h3>
+                                <p class="text-sm text-slate-500">Current Status: <span id="mfa-status-text" class="font-semibold text-green-600">Enabled</span></p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="user-mfa-toggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <button id="change-password-btn" class="action-btn bg-slate-600 hover:bg-slate-700 w-full">Change Password</button>
+                </div>
+            </div>
+
+            <!-- My Activity Logs -->
+            <div class="dashboard-card col-span-1 md:col-span-2 lg:col-span-3">
+                <h2 class="card-header">My Activity</h2>
+                <div class="overflow-y-auto h-64">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50 sticky top-0">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Timestamp</th>
+                                <th scope="col" class="px-6 py-3">Action</th>
+                                <th scope="col" class="px-6 py-3">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-activity-table">
+                            <!-- User activity will be injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Placeholder -->
+    <div id="modal-placeholder"></div>
+    <!-- Toast Notification Placeholder -->
+    <div id="toast-placeholder"></div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

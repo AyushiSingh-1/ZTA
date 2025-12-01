@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-animation">
+
+    <!-- Header -->
+    <header class="bg-white/30 backdrop-blur-lg shadow-md fixed top-0 left-0 right-0 z-10">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-slate-800">Welcome, Guest!</h1>
+            <div>
+                <a href="login.html" class="text-slate-700 hover:text-violet-600 mx-2">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-24 font-sans">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Public Resources -->
+            <div class="dashboard-card">
+                <h2 class="card-header">Public Resources</h2>
+                <ul class="space-y-2 list-disc list-inside text-slate-600">
+                    <li>Company Announcements - Q3 Update</li>
+                    <li>Public API Documentation</li>
+                    <li>Terms of Service</li>
+                </ul>
+            </div>
+
+            <!-- Upgrade Account -->
+            <div class="dashboard-card flex flex-col items-center justify-center text-center">
+                <h2 class="card-header">Upgrade Your Account</h2>
+                <p class="text-slate-600 mb-4">Unlock more features by upgrading to a User account.</p>
+                <button id="upgrade-account-btn" class="action-btn bg-green-500 hover:bg-green-600 px-8 py-3">Request Upgrade</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal Placeholder -->
+    <div id="modal-placeholder"></div>
+    <!-- Toast Notification Placeholder -->
+    <div id="toast-placeholder"></div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

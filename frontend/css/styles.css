@@ -1,0 +1,196 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Dark mode animated gradient background */
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.bg-gradient-animation {
+    background: linear-gradient(-45deg, #41295a, #2f0743, #41295a, #2f0743);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+}
+
+/* Fade in animation */
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+}
+
+/* Shake animation for errors */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Floating elements animation */
+@keyframes float {
+    0%, 100% { 
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+    33% { 
+        transform: translate(30px, -30px) scale(1.2);
+        opacity: 0.6;
+    }
+    66% { 
+        transform: translate(-30px, -15px) scale(0.8);
+        opacity: 0.4;
+    }
+}
+
+.floating-element {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.3));
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+/* Gradient orbs */
+.gradient-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.gradient-orb-1 {
+    top: 25%;
+    left: 25%;
+    width: 400px;
+    height: 400px;
+    background: rgba(139, 92, 246, 0.2);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.gradient-orb-2 {
+    bottom: 25%;
+    right: 25%;
+    width: 400px;
+    height: 400px;
+    background: rgba(236, 72, 153, 0.2);
+    animation: pulse 4s ease-in-out infinite 1s;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+/* Spinner animation */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Custom styles for input fields */
+input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* Success checkmark animation */
+@keyframes checkmark {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+}
+
+.checkmark-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: checkmark 0.5s ease-out forwards;
+}
+
+/* Card flip animation */
+@keyframes flip-in {
+    from {
+        opacity: 0;
+        transform: rotateY(90deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0deg);
+    }
+}
+
+.card-flip {
+    animation: flip-in 0.6s ease-out;
+    transform-style: preserve-3d;
+}
+
+/* Role button active state */
+.role-btn-active {
+    background-color: rgba(139, 92, 246, 0.2);
+    border-color: #8b5cf6;
+    color: #a78bfa;
+}
+
+/* Strength bar colors */
+.strength-very-weak { background-color: #ef4444; }
+.strength-weak { background-color: #f97316; }
+.strength-fair { background-color: #eab308; }
+.strength-good { background-color: #3b82f6; }
+.strength-strong { background-color: #10b981; }
+
+/* Logo rotation animation */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.logo-rotate {
+    animation: rotate 20s linear infinite;
+}
+
+/* Scale animation for logo entrance */
+@keyframes scale-in {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+.scale-in {
+    animation: scale-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Button hover/press animations */
+button:not(:disabled) {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button:not(:disabled):hover {
+    transform: scale(1.02);
+}
+
+button:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+/* Input focus animation */
+input:focus {
+    animation: input-focus 0.3s ease;
+}
+
+@keyframes input-focus {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.01); }
+    100% { transform: scale(1); }
+}
